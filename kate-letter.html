@@ -1,0 +1,201 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kate 💌</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .box {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  input {
+    padding: 10px;
+    width: 80%;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #e63e5c;
+  }
+
+  #letter {
+    display: none;
+    text-align: left;
+    margin-top: 20px;
+    white-space: pre-line;
+  }
+
+  .music {
+    margin-top: 20px;
+  }
+
+  /* FLOATING HEARTS */
+  .heart {
+    position: absolute;
+    color: rgba(255, 77, 109, 0.6);
+    animation: floatUp 6s linear infinite;
+    font-size: 18px;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* typing effect */
+  .typing {
+    border-right: 2px solid #ff4d6d;
+    white-space: pre-line;
+    overflow: hidden;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- LOCK -->
+  <div id="lock">
+    <h1>🔒 Secret Letter</h1>
+    <p>What is my nickname for you?</p>
+
+    <input type="text" id="answer" placeholder="Type your answer...">
+    <br>
+    <button onclick="unlock()">Unlock</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <!-- LETTER -->
+  <div id="letter">
+    <h1>💌 Dear Kate</h1>
+
+    <p id="text" class="typing"></p>
+
+    <div class="music">
+      <h3>🎵 For you</h3>
+
+      <!-- Replace VIDEO_ID with instrumental version -->
+      <iframe width="100%" height="200"
+        src= https://youtu.be/Dl6bZeS81sQ?si=a0pYP5tSrQz-vYSO
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
+
+      <p style="font-size:12px; color:gray;">
+        Play: About You (Instrumental) – The 1975
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const message = HBD KA-TEEEEEEE🥳🎉
+happy birthday sa aking long lost sister!!
+
+Super thankful ako na nakilala kita and naging biepep kita. alam ko minsan na naiinis ka sakin at sa mga actions ko kaya sorry talaga—but thank you kasi tiniis mo parin ako HWHAHHAHAHAHA. I hope you know na hindi kita kainakausap at nilalapitan lang pag trip ko or kalangan talaga, kinakausap kita at lumalapit ako sayo kasi i choose to and want to. If there was a crowd of people na im close to i know na ikaw agad yung tatakbuhan ko. 
+
+Im so proud of what our friendship has become kasi kahit marami na tayong napagdaanan na pagaaway at tampuhan hindi parin nagtatapos yung friendship natin. Im sorry nung dati kasi alam ko sa sarili ko na naleleft out ka talaga samin ni mader, and we shouldn’t have let you feel that way. 
+
+Actually i know na sinabi ko na to for a lot of times pero i just want you to know na pag nagaaway tayo i always think abt thousands of ways to apologize and make it up to you—and no matter how bad our fight was i never thought of ending our friendship. You have become someone that i value so much and i will always treasure our memories—whether good or bad. Im also really sorry for last year kasi nakalimutan namin yung birthday mo😿 IM REALLY REALLY SORRYY😭😭 i hope this makes up for it!!
+
+i really hope we won’t lose our connection and closeness after we graduate jhs. can you promise me that we’ll still keep in touch and we’ll say hi when we see each other?. I’ll invite you to my wedding in the future and i hope you do the same HWHAHAHAHAHA over naman pala.
+
+once again happy birthday!! thank you for coming into my life and making it better, i love you so muchh and i am always proud of your achievements—even if it is small or big. i hope you remind yourself everyday that you can’t satisy everybody so sometimes it’s ok to fail and let them down. and if somebody hates you then we will hate them together.😸😸 
+
+
+“Through the blessing of the upright a city is exalted, but by the mouth of the wicked it is destroyed.” — Proverbs 11:11
+
+“A friend loves at all times, and a brother is born for a time of adversity.” — Proverbs 17:17
+
+– bella`;
+
+function unlock() {
+  const input = document.getElementById("answer").value.trim().toLowerCase();
+
+  if (input === "ka-te") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+    typeText();
+    createHearts();
+  } else {
+    document.getElementById("error").innerText = "Wrong answer 💔 try again";
+  }
+}
+
+/* typing animation */
+function typeText() {
+  let i = 0;
+  const speed = 25;
+  const el = document.getElementById("text");
+
+  function type() {
+    if (i < message.length) {
+      el.innerHTML += message.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+/* floating hearts */
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
